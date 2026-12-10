@@ -8,11 +8,10 @@ RTSP viewer and scrypted-motion-recorder projects. The original recorder
 contributors' MIT copyright notice is retained in LICENSE alongside this
 project's copyright notice.
 
-The runtime bundles @scrypted/sdk 0.5.61 (ISC).
+The runtime bundles @scrypted/sdk 0.5.70 (ISC).
 Upstream: https://github.com/koush/scrypted/tree/main/sdk
 Attribution: the Scrypted project and its contributors.
 The published SDK declares ISC but provides no separate copyright notice.
-The SDK's optional ESM loader is disabled at build time for its CommonJS runtime.
 
 ISC License
 
@@ -28,7 +27,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-The browser bundles hls.js 1.7.4 (Apache-2.0).
+The browser bundles hls.js 1.7.5 (Apache-2.0).
 Upstream: https://github.com/video-dev/hls.js
 Its upstream LICENSE notices are included as fs/licenses/hls.js-LICENSE,
 and the full Apache 2.0 terms as fs/licenses/Apache-2.0.txt in the plugin ZIP.
