@@ -20,7 +20,9 @@ Scrypted API references: [plugin development](https://developer.scrypted.app/plu
 
 ## Dependency maintenance
 
-The SDK 0.5.61 build toolchain pins older ZIP and minification dependencies. The SDK-scoped `overrides` in `package.json` select `adm-zip` 0.6.1+ and `@rollup/plugin-terser` 1.0.2+ to resolve security advisories; the lockfile also includes patched `serialize-javascript`, `rimraf`, `glob`, and `minimatch` versions. Review these overrides when updating the SDK and remove them once its dependency requirements include the fixes.
+The SDK 0.5.70 build toolchain requires older ZIP and minification packages. The SDK-scoped `overrides` in `package.json` select `adm-zip` 0.6.1+ and `@rollup/plugin-terser` 1.0.2+ to resolve security advisories. Review these overrides when updating the SDK and remove them once its dependency requirements include the fixes.
+
+SDK 0.5.70 includes the upstream CommonJS loading fix and declares `terser-webpack-plugin` itself. The build uses the SDK's default webpack configuration without a local SDK loader workaround.
 
 Keep TypeScript on 5.9 while the SDK's webpack build uses its compiler API, and keep Node typings on major 22 to match the Docker build. After dependency updates, run `npm ci`, `npm run check`, and `npm audit` before releasing.
 
@@ -96,6 +98,8 @@ git push origin main --follow-tags
 ```
 
 `npm version patch` updates both package files and creates a matching version tag. The tag push starts the workflow; check **Actions → Publish to npm** for the result. Each npm version can be published only once. Pushing a branch or opening a pull request does not publish a package.
+
+If the merged release branch already bumped the version, create the matching tag on the reviewed release commit with `git tag -a v0.1.9 -m 'Release 0.1.9'`, substituting the version in `package.json`. Push that tag to start the workflow.
 
 ## Publishing source
 
